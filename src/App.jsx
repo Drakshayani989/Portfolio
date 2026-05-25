@@ -27,12 +27,14 @@ function App() {
 }, []);
 
   return (
-    <main className="bg-[#050816] text-white overflow-hidden">
+    <main className="bg-[#0F172A] text-[#F8FAFC] overflow-hidden">
       <Navbar />
-      <Hero />
-      <Skills />
-      <Projects />
-      <Contact />
+     <div className="relative z-10">
+     <Hero />
+     <Skills />
+     <Projects />
+     <Contact />
+     </div>
       <CustomCursor />
       <Footer />
     </main>

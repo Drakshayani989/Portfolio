@@ -1,68 +1,91 @@
 import HeroScene from "../three/HeroScene";
 import { motion } from "framer-motion";
+import { FaPaintBrush, FaLaptopCode } from "react-icons/fa";
+import { AiOutlineRobot, AiOutlineAreaChart } from "react-icons/ai";
+import { useScrollPosition } from "../../hooks/useScrollPosition";
+
+const badgeItems = [
+  { label: "Graphic Designer", icon: FaPaintBrush },
+  { label: "Full Stack Developer", icon: FaLaptopCode },
+  { label: "AI/ML", icon: AiOutlineRobot },
+  { label: "Data Analytics", icon: AiOutlineAreaChart },
+];
 
 const Hero = () => {
-  return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-[#050816]">
-      
-      {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/10 via-transparent to-transparent" />
+  const scrollProgress = useScrollPosition();
+  
+  // Hero name fades as you scroll (for smooth navbar transition)
+  const heroNameOpacity = 1 - scrollProgress;
 
-      {/* Glow */}
-      {/* <div className="absolute w-[500px] h-[500px] bg-cyan-500/20 blur-[120px] rounded-full" /> */}
+  return (
+    <section id="home" className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-[#0F172A]">
+      <div className="absolute inset-0 bg-gradient-to-b from-[#38BDF8]/15 via-transparent to-transparent" />
+
       <motion.div
-     animate={{
-    scale: [1, 1.2, 1],
-    opacity: [0.4, 0.7, 0.4],
-     }}
-    transition={{
-    duration: 4,
-    repeat: Infinity,
-    repeatType: "loop",
-    ease: "easeInOut",
-     }}
-  className="absolute w-[500px] h-[500px] bg-cyan-500/20 blur-[120px] rounded-full"
-/>
-      {/* Grid */}
+        animate={{
+          scale: [1, 1.2, 1],
+          opacity: [0.35, 0.75, 0.35],
+        }}
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          repeatType: "loop",
+          ease: "easeInOut",
+        }}
+        className="absolute w-[500px] h-[500px] bg-[#38BDF8]/20 blur-[120px] rounded-full"
+      />
+
       <div className="absolute inset-0 opacity-10">
         <div className="h-full w-full bg-[linear-gradient(to_right,#ffffff22_1px,transparent_1px),linear-gradient(to_bottom,#ffffff22_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
-      {/* 3D Scene */}
+
       <div className="absolute inset-0">
-      <HeroScene />
+        <HeroScene />
       </div>
-      {/* Content */}
+
       <motion.div
-        initial={{ opacity: 0, y: 80 }}
-        animate={{ opacity: 1,  y: [0, -10, 0], }}
-        transition={{ duration: 1 }}
-        className="relative z-20 text-center px-6"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        style={{ opacity: heroNameOpacity }}
+        className="relative z-20 text-center px-6 max-w-6xl mx-auto"
       >
-        
-        <p className="uppercase tracking-[6px] text-cyan-400 text-sm mb-4">
-          FUTURISTIC AI RESEARCH SYSTEM
+        <p className="uppercase tracking-[8px] text-[#38BDF8] text-xs md:text-sm mb-4 opacity-90">
+          WELCOME TO MY DIGITAL UNIVERSE
         </p>
 
-        <h1 className="text-5xl md:text-8xl font-black leading-tight">
-          AI Research
+        <h1 className="text-5xl md:text-7xl xl:text-[7rem] font-black leading-[0.9] tracking-[-0.03em] text-white">
+          DRAKSHAYANI
           <br />
-          <span className="text-cyan-400">
-            Command Center
+          <span className="text-[#38BDF8] drop-shadow-[0_0_35px_rgba(56,189,248,0.35)]">
+            KINJARAPU
           </span>
         </h1>
 
-        <p className="mt-6 text-gray-300 text-lg max-w-2xl mx-auto leading-relaxed">
-          Full Stack Developer • AI/ML Engineer • Data Analytics
-        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-4 xl:gap-6">
+          {badgeItems.map((badge, index) => {
+            const Icon = badge.icon;
+            return (
+              <motion.div
+                key={badge.label}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: index * 0.14, duration: 0.5, ease: "easeOut" }}
+                whileHover={{ y: -4, scale: 1.03 }}
+                className="min-w-[11rem] sm:min-w-[12rem] px-5 py-3 rounded-[32px] border border-[#38BDF8]/20 bg-slate-900/40 backdrop-blur-xl shadow-[0_0_40px_rgba(56,189,248,0.14)] text-sm font-semibold tracking-[0.08em] text-[#F8FAFC] transition-all duration-300 hover:border-[#38BDF8]/40 hover:bg-[#38BDF8]/10"
+              >
+                <div className="flex items-center justify-center gap-3">
+                  <Icon className="h-5 w-5 text-[#38BDF8]" />
+                  <span>{badge.label}</span>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
 
-        <motion.button
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          className="mt-10 px-8 py-4 rounded-full bg-cyan-500 hover:bg-cyan-400 transition-all duration-300 shadow-[0_0_40px_rgba(34,211,238,0.5)]"
-        >
-          Explore System
-        </motion.button>
-
+        {/* <p className="mt-8 text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed opacity-90">
+          Premium AI-first portfolio design with a cinematic cyberpunk edge and glassmorphism polish.
+        </p> */}
       </motion.div>
     </section>
   );

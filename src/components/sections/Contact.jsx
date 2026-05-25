@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 
 const Contact = () => {
   return (
-    <section className="relative py-32 px-6 bg-[#050816] overflow-hidden">
+    <section id="contact" className="relative py-48 px-6 bg-[#0F172A] overflow-hidden">
 
       {/* Glow */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/10 blur-[120px] rounded-full" />
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#38BDF8]/10 blur-[120px] rounded-full" />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
 
@@ -18,11 +18,11 @@ const Contact = () => {
         >
 
           <p className="uppercase tracking-[6px] text-cyan-400 text-sm">
-            COMMUNICATION TERMINAL
+           GET IN TOUCH
           </p>
 
           <h2 className="mt-4 text-5xl md:text-6xl font-black">
-            Transmit Message
+            Let's Build the Future Together
           </h2>
 
           <p className="mt-6 text-gray-300 leading-relaxed max-w-2xl mx-auto">

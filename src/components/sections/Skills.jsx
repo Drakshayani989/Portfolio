@@ -31,10 +31,10 @@ const skills = [
 
 const Skills = () => {
   return (
-    <section className="relative py-32 px-6 bg-[#050816] overflow-hidden">
+    <section id="skills" className="relative py-48 px-6 bg-[#0F172A] overflow-hidden">
 
       {/* Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/10 blur-[120px] rounded-full" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#38BDF8]/10 blur-[120px] rounded-full" />
 
       <div className="relative z-10 max-w-7xl mx-auto">
 
@@ -47,11 +47,11 @@ const Skills = () => {
           className="text-center mb-20"
         >
           <p className="uppercase tracking-[6px] text-cyan-400 text-sm">
-            SYSTEM CAPABILITIES
+            CORE TECHNOLOGIES
           </p>
 
           <h2 className="mt-4 text-5xl md:text-6xl font-black">
-            Skills Galaxy
+            TECH ARSENAL
           </h2>
         </motion.div>
 
